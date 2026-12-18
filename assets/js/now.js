@@ -9,9 +9,12 @@ window.NOW = {
 	exploring: "Using AI without outsourcing my thinking",
 	listening: "Guitar, tennis and the gym",
 
-	// WoW Forever character. Leave a field null to hide it.
+	// WoW Forever character (Roy Minem, EU, Normal ruleset). Blizzard's API fills in level,
+	// item level, spec, guild, class and faction when it can; these are the fallback.
+	// dungeons and lastRun are always from here. Leave a field null to hide it.
 	wow: {
-		level: null,
+		className: "Warrior",
+		level: 57,
 		itemLevel: null,
 		dungeons: null,
 		spec: "Protection",

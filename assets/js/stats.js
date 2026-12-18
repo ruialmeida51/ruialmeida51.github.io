@@ -1,6 +1,6 @@
 /*
- * Character sheet: RuneScape + Steam come from Supabase (refreshed every 6 h by the
- * game-stats Edge Function), WoW and the reading shelf come from now.js (edited by hand).
+ * Character sheet: RuneScape, Steam and WoW come from Supabase (refreshed every 6 h by the
+ * game-stats Edge Function). now.js holds the hand-edited WoW fallback and the reading shelf.
  */
 (function () {
 	"use strict";
@@ -101,10 +101,15 @@
 		}
 	}
 
-	// ---- WoW (hand-edited in now.js) ----
-	function wow() {
-		var w = now.wow, host = $("wow-body");
-		if (!host || !w) return;
+	// ---- WoW: Blizzard's API when the function got it, else hand-edited in now.js ----
+	function wow(row) {
+		var hand = now.wow || {}, api = (row && row.data) || {}, host = $("wow-body"), w = {};
+		if (!host) return;
+		["level", "itemLevel", "dungeons", "spec", "guild", "lastRun", "className", "faction"].forEach(function (k) {
+			w[k] = api[k] != null ? api[k] : hand[k];
+		});
+		var sub = $("wow-sub"), bits = [w.className, w.faction].filter(Boolean);
+		if (sub && bits.length) sub.textContent = bits.join(" · ");
 		clear(host);
 		bigs(host, [[w.level, "Level"], [w.itemLevel, "Item level"], [w.dungeons, "Dungeons"]]);
 		var dl = mk("dl", "kv"), any = false;
@@ -116,7 +121,7 @@
 		});
 		if (any) host.appendChild(dl);
 		if (!host.childNodes.length) host.appendChild(mk("p", "upd", "Freshly rolled. Stats once there are some."));
-		else host.appendChild(mk("p", "upd", "Updated by hand"));
+		else host.appendChild(mk("p", "upd", row ? "Updated " + ago(row.updated_at) : "Updated by hand"));
 	}
 
 	// ---- Reading shelf (now.js) ----
@@ -148,6 +153,7 @@
 			rows.forEach(function (r) { by[r.source] = r; });
 			if (by.runescape) runescape(rsHost, by.runescape); else rsLost();
 			if (by.steam) steam(stHost, by.steam); else lost(stHost, "Steam");
+			if (by.wow) wow(by.wow);
 		})
 		.catch(function () { rsLost(); lost(stHost, "Steam"); });
 })();

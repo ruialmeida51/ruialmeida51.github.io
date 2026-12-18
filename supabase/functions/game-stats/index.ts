@@ -1,4 +1,4 @@
-// game-stats: fetches RuneScape hiscores and Steam playtime, saves them to public.game_stats.
+// game-stats: fetches RuneScape hiscores, Steam playtime and the WoW Forever character, saves them to public.game_stats.
 // Called by pg_cron every 6 hours (see migrations). Deploy with --no-verify-jwt: the
 // x-cron-secret header is the gate.
 //
@@ -8,6 +8,10 @@
 //   RS_GAME         "osrs" (default) or "rs3"
 //   STEAM_API_KEY   from https://steamcommunity.com/dev/apikey
 //   STEAM_ID        17-digit SteamID64, or the custom name from steamcommunity.com/id/<name>
+//   BLIZZARD_CLIENT_ID, BLIZZARD_CLIENT_SECRET   from https://develop.battle.net (API Access)
+//   WOW_CHARACTER   WoW Forever character as "name-surname", e.g. "roy-minem"
+//   WOW_REGION      "eu" (default) or "us"
+//   WOW_NAMESPACE   optional override, defaults to profile-forever-<region>
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -122,6 +126,35 @@ async function steam() {
 	};
 }
 
+async function wow() {
+	const region = env("WOW_REGION") || "eu";
+	const namespace = env("WOW_NAMESPACE") || `profile-forever-${region}`;
+	const basic = btoa(`${env("BLIZZARD_CLIENT_ID")}:${env("BLIZZARD_CLIENT_SECRET")}`);
+	const t = await fetch("https://oauth.battle.net/token", {
+		method: "POST",
+		headers: { Authorization: `Basic ${basic}`, "Content-Type": "application/x-www-form-urlencoded" },
+		body: "grant_type=client_credentials",
+	});
+	if (!t.ok) throw new Error(`Battle.net login answered ${t.status}`);
+	const token = (await t.json()).access_token;
+	const slug = encodeURIComponent(env("WOW_CHARACTER").toLowerCase().trim().replace(/\s+/g, "-"));
+	const r = await fetch(`https://${region}.api.blizzard.com/profile/wow/character/${slug}?namespace=${namespace}&locale=en_GB`, {
+		headers: { Authorization: `Bearer ${token}` },
+	});
+	if (!r.ok) throw new Error(`Blizzard answered ${r.status} for ${slug} in ${namespace}`);
+	const c = await r.json();
+	return {
+		name: c.name ?? null,
+		level: c.level ?? null,
+		itemLevel: c.equipped_item_level ?? c.average_item_level ?? null,
+		className: c.character_class?.name ?? null,
+		race: c.race?.name ?? null,
+		faction: c.faction?.name ?? null,
+		spec: c.active_spec?.name ?? null,
+		guild: c.guild?.name ?? null,
+	};
+}
+
 Deno.serve(async (req) => {
 	if (!env("CRON_SECRET") || req.headers.get("x-cron-secret") !== env("CRON_SECRET")) {
 		return new Response("Nope.", { status: 401 });
@@ -130,6 +163,7 @@ Deno.serve(async (req) => {
 	const jobs: Record<string, () => Promise<unknown>> = {};
 	if (env("RS_PLAYER")) jobs.runescape = runescape;
 	if (env("STEAM_API_KEY") && env("STEAM_ID")) jobs.steam = steam;
+	if (env("BLIZZARD_CLIENT_ID") && env("BLIZZARD_CLIENT_SECRET") && env("WOW_CHARACTER")) jobs.wow = wow;
 
 	const result: Record<string, string> = {};
 	for (const [source, job] of Object.entries(jobs)) {
