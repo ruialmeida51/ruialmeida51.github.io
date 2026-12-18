@@ -13,3 +13,4 @@ exclude:
   - WRITING.md
   - .gitignore
   - CNAME
+  - supabase
