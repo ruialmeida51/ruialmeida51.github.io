@@ -182,18 +182,6 @@ section.alt { background: var(--bg-alt); border-block: 1px solid var(--line); }
 /* Off the clock */
 .hobbies { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .hobby .emoji { font-size: 1.8rem; display: block; margin-bottom: 8px; }
-.wow {
-	grid-column: 1 / -1;
-	background: linear-gradient(135deg, var(--card), color-mix(in srgb, var(--accent-2) 14%, var(--card)));
-	border-color: color-mix(in srgb, var(--accent-2) 55%, var(--line));
-}
-.wow h3 { font-size: 1.4rem; }
-.countdown { display: flex; gap: 10px; margin: 18px 0 8px; flex-wrap: wrap; }
-.countdown[hidden] { display: none; }
-.countdown div { min-width: 74px; padding: 10px 12px; text-align: center; background: var(--bg); border: 1px solid var(--accent-2); border-radius: 10px; }
-.countdown b { display: block; font: 700 1.7rem/1.1 var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
-.countdown span { font: .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.countdown-note { margin: 0; font-size: .8rem; color: var(--muted); }
 
 /* Contact / footer */
 .contact { text-align: center; }
@@ -223,7 +211,6 @@ footer p { margin: 0 0 4px; }
 	.hero { padding: 28px 0 0; }
 	.now { margin-top: 28px; }
 	.section-head { margin-bottom: 28px; }
-	.countdown div { min-width: 0; flex: 1 1 64px; }
 }
 @media (hover: none) { .konami-hint { display: none; } }
 
@@ -236,3 +223,35 @@ footer p { margin: 0 0 4px; }
 .step h4 .org { color: var(--accent); font-weight: 600; }
 
 .cv-line { margin: 28px 0 0; }
+
+/* Character sheet + reading shelf */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.sheet .card h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.sub-line{font:.78rem var(--mono);color:var(--muted);margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{display:flex;gap:18px;margin:4px 0 14px}
+.big div b{display:block;font:700 1.7rem/1.1 var(--mono);color:var(--accent)}
+.big div span{font:.7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.skills{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.skills li{display:grid;grid-template-columns:1fr auto;font:.8rem var(--mono);color:var(--muted);gap:3px 8px}
+.skills li b{color:var(--text)}
+.bar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--bg-alt);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.gain{color:#3ddc84;font:600 .8rem var(--mono)}
+.upd{font:.72rem var(--mono);color:var(--muted);margin:14px 0 0;text-wrap:balance}
+.games{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.games li{display:grid;grid-template-columns:42px 1fr auto;gap:12px;align-items:center}
+.games .art{width:42px;height:42px;border-radius:8px;object-fit:cover;background:linear-gradient(135deg,var(--accent-2),var(--accent))}
+.games .n{font-weight:600;font-size:.95rem}.games .h{font:.78rem var(--mono);color:var(--muted)}
+.wowc{background:linear-gradient(135deg,var(--card),color-mix(in srgb,var(--accent-2) 14%,var(--card)));border-color:color-mix(in srgb,var(--accent-2) 55%,var(--line))}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.92rem;margin:0}
+.kv dt{font:.72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);align-self:center}.kv dd{margin:0}
+.shelf{grid-column:1/-1}
+.books{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:12px}
+.books li{display:grid;grid-template-columns:8px 1fr;gap:12px}
+.books li::before{content:"";border-radius:4px;background:var(--accent)}
+.books li.done::before{background:#3ddc84}
+.books .t{font-weight:600}.books .a{font:.78rem var(--mono);color:var(--muted)}
+.books .take{color:var(--muted);font-size:.9rem;margin:2px 0 0}
+.auto{font:600 .6rem var(--mono);letter-spacing:.06em;padding:1px 6px;border-radius:99px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:middle}
+.books .empty{color:var(--muted);font-size:.9rem;grid-template-columns:1fr}
+.books .empty::before{display:none}

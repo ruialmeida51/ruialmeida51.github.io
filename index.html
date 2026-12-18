@@ -11,7 +11,6 @@
 	<meta property="og:type" content="website">
 	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%94%EF%B8%8F%3C/text%3E%3C/svg%3E">
 	<link rel="stylesheet" href="assets/css/style.css">
-	<link rel="stylesheet" href="grind/grind.css">
 	<link rel="stylesheet" href="assets/css/season.css">
 	<link rel="stylesheet" href="assets/css/secrets.css">
 	<script src="assets/js/season.js"></script>
@@ -32,7 +31,6 @@
 		<ul>
 			<li><a href="./" aria-current="page">Home</a></li>
 			<li><a href="blog/">Blog</a></li>
-			<li><a href="grind/">The Grind</a></li>
 		</ul>
 		<button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light/dark theme" aria-pressed="false">🌓</button>
 	</div>
@@ -58,7 +56,7 @@
 			</div>
 
 			<dl class="now" aria-label="What I'm up to right now">
-				<div><dt><span class="live-dot" aria-hidden="true"></span>Playing</dt><dd data-now="playing">RuneScape</dd></div>
+				<div><dt><span class="live-dot" aria-hidden="true"></span>Playing</dt><dd data-now="playing">RuneScape &amp; WoW Forever</dd></div>
 				<div><dt>Building</dt><dd data-now="building">Plannot &amp; Mr. Weble</dd></div>
 				<div><dt>Exploring</dt><dd data-now="exploring">Using AI without outsourcing my thinking</dd></div>
 				<div><dt>Practising</dt><dd data-now="listening">Guitar, tennis and the gym</dd></div>
@@ -192,6 +190,7 @@
 						<div class="links">
 							<a href="https://plannot.com" target="_blank" rel="noopener">Website ↗</a>
 							<a href="https://play.google.com/store/apps/details?id=com.plannot.app" target="_blank" rel="noopener">Google Play ↗</a>
+							<a href="https://apps.apple.com/app/id6778600776" target="_blank" rel="noopener">App Store ↗</a>
 						</div>
 					</div>
 				</article>
@@ -226,27 +225,29 @@
 		</div>
 	</section>
 
-	<!-- AI -->
-	<section id="ai" class="alt">
+	<!-- Character sheet -->
+	<section id="stats" class="alt">
 		<div class="wrap">
 			<div class="section-head reveal">
-				<p class="eyebrow">04 / AI</p>
-				<h2>The Grind. ⛏️</h2>
-				<p>I use AI every day, so I'm the squishy part that has to understand the slop. Training in public so you can make sure I &quot;make no mistakes&quot;.</p>
+				<p class="eyebrow">04 / Character sheet</p>
+				<h2>The hiscores. ⚔️</h2>
+				<p>Pulled from the games themselves a few times a day, so no fibbing.</p>
 			</div>
-			<div class="ai-grid">
+			<div class="sheet">
 				<article class="card reveal">
-					<h3>The routine</h3>
-					<ul class="points">
-						<li>A small engineering decision every weekday, answered from memory before any AI sees it.</li>
-						<li><b>No-AI Wednesdays:</b> tickets by hand, plus a lab on how Kotlin and Compose work inside. My take on <a href="https://noaifridays.com/" rel="noopener">No AI Fridays</a>.</li>
-						<li>An AI reviews my reasoning afterwards, and the result earns XP on a RuneScape-style 1 to 99 skill tree.</li>
-					</ul>
+					<h3><span id="rs-title">RuneScape</span> <span class="badge">Main</span></h3>
+					<p class="sub-line" id="rs-sub">Checking the hiscores…</p>
+					<div id="rs-body"><p class="upd">Loading…</p></div>
+				</article>
+				<article class="card wowc reveal">
+					<h3>World of Warcraft <span class="badge">Tank</span></h3>
+					<p class="sub-line" id="wow-sub">Warrior</p>
+					<div id="wow-body"><p class="upd">Loading…</p></div>
 				</article>
 				<article class="card reveal">
-					<h3>The skill tree</h3>
-					<div id="grind-card" data-src="grind/progress.json"><p class="gr-note">Loading the skill tree…</p></div>
-					<a class="btn primary" href="grind/">Open The Grind →</a>
+					<h3>Steam <span class="badge">Deck</span></h3>
+					<p class="sub-line">Last two weeks</p>
+					<div id="steam-body"><p class="upd">Loading…</p></div>
 				</article>
 			</div>
 		</div>
@@ -261,16 +262,10 @@
 				<p>The things that keep me me.</p>
 			</div>
 			<div class="hobbies">
-				<article class="card wow reveal">
-					<h3>⚔️ WoW Forever: paladin tank, reporting for duty</h3>
-					<p>I'm unreasonably excited to go back to the game I love so much, the one that wandered away from its roots. Give me a shield, a hammer and a dungeon group to keep alive, and I'll feel like a teenager again. <strong>FOR THE ALLIANCE!</strong></p>
-					<div class="countdown" id="wow-countdown" role="timer" aria-label="Time until WoW Forever launches">
-						<div><b data-u="d">--</b><span>days</span></div>
-						<div><b data-u="h">--</b><span>hours</span></div>
-						<div><b data-u="m">--</b><span>min</span></div>
-						<div><b data-u="s">--</b><span>sec</span></div>
-					</div>
-					<p class="countdown-note mono" id="wow-note">until Azeroth calls · launch reported for 4 Nov 2026</p>
+				<article class="card shelf reveal">
+					<h3>📚 On the shelf</h3>
+					<p style="margin:0">What I'm reading, and the one thing I kept from each.</p>
+					<ul class="books" id="shelf-list"></ul>
 				</article>
 				<article class="card hobby reveal"><span class="emoji">🎸</span><h3>Guitar</h3><p>Slowly getting better, loudly.</p></article>
 				<article class="card hobby reveal"><span class="emoji">🎾</span><h3>Tennis</h3><p>Hoping I do better at code than I do on the court.</p></article>
@@ -311,7 +306,7 @@
 
 <script src="assets/js/now.js"></script>
 <script src="assets/js/main.js"></script>
-<script src="grind/grind.js"></script>
+<script src="assets/js/stats.js"></script>
 <script src="assets/js/secrets.js"></script>
 </body>
 </html>
